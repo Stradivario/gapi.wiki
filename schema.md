@@ -64,6 +64,27 @@ You are done! :)
 
  - **--collect-documents** - it will generate documents.ts inside introspection folder then you can insert your DOCUMENTS inside Angular 5 project check for more info [gapi-angular-client](https://github.com/Stradivario/gapi-angular-client)
  - **--collect-types** - it will generate documentTypes.ts inside introspection folder then you can insert your Generic second argument on Mutation Query Subscription that way you will not miss any query that you wrote inside your Angular 5 project.
+ - **--with-compressed** - it will generate compressed representation of documents `documents.compressed.ts` can be decompressed using `json-url` 
+
+```ts
+import url from 'json-url';
+import { DocumentsCompressed } from '@introspection/documents.compressed';
+
+url('lzw').decompress(DocumentsCompressed).then(json => console.log(json))
+
+```
+
+Usage with `@rxdi/graphql-client` 
+import { GraphqlModule } from '@rxdi/graphql-client';
+
+```ts
+@Module({
+ imports: [
+  GraphqlModule.forRoot(graphConfig, url('lzw').decompress(DocumentsCompressed)),
+ ]
+})
+export class AppModule {}
+```
 
 Example generated types based on files `*.graphql*` inside your project
 ```typescript
