@@ -75,9 +75,12 @@ LZWService.decompress(DocumentsCompressed);
 ```
 
 Usage with `@rxdi/graphql-client` 
-import { GraphqlModule } from '@rxdi/graphql-client';
+
 
 ```ts
+import { Module } from '@rxdi/core';
+import { GraphqlModule } from '@rxdi/graphql-client';
+
 @Module({
  imports: [
   GraphqlModule.forRoot(graphConfig, LZWService.decompress(DocumentsCompressed)),
