@@ -67,10 +67,10 @@ You are done! :)
  - **--with-compressed** - it will generate compressed representation of documents `documents.compressed.ts` can be decompressed using `json-url` 
 
 ```ts
-import url from 'json-url';
+import { LZWService } from '@rxdi/compressor';
 import { DocumentsCompressed } from '@introspection/documents.compressed';
 
-url('lzw').decompress(DocumentsCompressed).then(json => console.log(json))
+LZWService.decompress(DocumentsCompressed);
 
 ```
 
@@ -80,7 +80,7 @@ import { GraphqlModule } from '@rxdi/graphql-client';
 ```ts
 @Module({
  imports: [
-  GraphqlModule.forRoot(graphConfig, url('lzw').decompress(DocumentsCompressed)),
+  GraphqlModule.forRoot(graphConfig, LZWService.decompress(DocumentsCompressed)),
  ]
 })
 export class AppModule {}
